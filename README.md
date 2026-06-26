@@ -8,7 +8,7 @@ Weather, jobs, my calendar, the week's best repos, a Telegram capture inbox, and
 summarizer endpoint — all self-hosted in [n8n](https://n8n.io), all wired by hand.
 This repo is the workflows **and** a showcase site that renders each one as a live node graph.
 
-[**Live demo →**](https://flowpack.charanreddy.dev) · [The story](./PROJECT_DEEP_DIVE.md) · [Deploy it](./DEPLOYMENT.md)
+[**Live demo →**](https://my-n8n-flows-charan.vercel.app) · [The story](./PROJECT_DEEP_DIVE.md) · [Deploy it](./DEPLOYMENT.md)
 
 ![FlowPack — six self-hosted n8n workflows](./docs/preview.svg)
 
@@ -63,8 +63,8 @@ Design language was generated and checked with a local UI/UX design-intelligence
 ## Run it locally
 
 ```bash
-git clone https://github.com/charanreddy-27/n8n-productivity-pack.git
-cd n8n-productivity-pack
+git clone https://github.com/charanreddy-27/my-N8N-flows.git
+cd my-N8N-flows
 npm install
 npm run dev          # http://localhost:3000
 ```

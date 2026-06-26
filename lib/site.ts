@@ -3,7 +3,7 @@ export const site = {
   tagline: "Six n8n workflows that run my day",
   description:
     "Six self-hosted n8n automations that handle my mornings, my job hunt, my notes, and an AI summarizer endpoint — built, documented, and shown with live node graphs.",
-  url: "https://flowpack.charanreddy.dev",
+  url: "https://my-n8n-flows-charan.vercel.app",
   author: {
     name: "Chanda Charan Reddy",
     short: "Charan",
@@ -17,6 +17,6 @@ export const site = {
     orcid: "https://orcid.org/0009-0003-2414-6717",
   },
   // Per-project links — repo is a clean placeholder until confirmed; live URL set on deploy.
-  repo: "https://github.com/charanreddy-27/n8n-productivity-pack",
+  repo: "https://github.com/charanreddy-27/my-N8N-flows",
   linkedinPost: "",
 };

@@ -43,7 +43,7 @@ vercel --prod   # promote to production
 
 ## Part 2 — Custom domain (optional)
 
-To serve it at e.g. `flowpack.charanreddy.dev`:
+To serve it at e.g. `my-n8n-flows-charan.vercel.app`:
 
 1. In Vercel: **Project → Settings → Domains → Add**, enter the subdomain.
 2. At your DNS provider, add the record Vercel shows you — usually a **CNAME** from
@@ -62,7 +62,7 @@ git init
 git add .
 git commit -m "FlowPack: six n8n workflows + showcase site"
 git branch -M main
-git remote add origin https://github.com/charanreddy-27/n8n-productivity-pack.git
+git remote add origin https://github.com/charanreddy-27/my-N8N-flows.git
 git push -u origin main
 ```
 
@@ -75,7 +75,7 @@ git push -u origin main
 The code is done. These are the human steps to make it land:
 
 1. **Confirm/create the GitHub repo** and update the URL in [`lib/site.ts`](./lib/site.ts)
-   (`repo`) if it differs from `n8n-productivity-pack`. It's referenced across the site and docs.
+   (`repo`) if it differs from `my-N8N-flows`. It's referenced across the site and docs.
 2. **Deploy to Vercel** (Part 1) and copy the production URL.
 3. **Set the live URL** in `lib/site.ts` (`url`) + `robots.txt` + `sitemap.xml`, then redeploy.
 4. **Drop in a real screenshot/GIF.** Capture the live site (the hero with a node graph, or the
