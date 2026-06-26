@@ -1,0 +1,78 @@
+{
+  "name": "02-daily-job-digest",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "163c77ff-83b2-4bd5-9a07-a2ea4a338b14",
+      "name": "Schedule 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://remoteok.com/api",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (n8n job digest)"
+            }
+          ]
+        }
+      },
+      "id": "26f186c1-a451-4daa-9139-3fc8e82abbe5",
+      "name": "RemoteOK Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "let raw = $('RemoteOK Jobs').all().map(i => i.json);\nif (raw.length === 1 && Array.isArray(raw[0])) raw = raw[0];\nconst jobs = raw.filter(j => j && j.position);\n\nconst keywords = ['python','react','node','javascript','typescript','backend','full stack','fullstack','data','machine learning','ml','ai','llm','devops','cloud','aws','docker','kubernetes'];\nconst matches = jobs.filter(j => {\n  const hay = ((j.position || '') + ' ' + (j.description || '') + ' ' + ((j.tags || []).join(' '))).toLowerCase();\n  return keywords.some(k => hay.includes(k));\n}).slice(0, 15);\n\nconst items = matches.map(j => {\n  const tags = (j.tags || []).slice(0, 5).join(', ');\n  return `<li style=\"margin-bottom:10px\"><a href=\"${j.url}\"><b>${j.position}</b></a> &mdash; ${j.company}<br><span style=\"color:#888;font-size:13px\">${tags}</span></li>`;\n}).join('');\n\nconst today = new Date().toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', timeZone:'Asia/Kolkata' });\nconst html = `<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:auto;color:#222\">\n  <h2 style=\"color:#137333\">Job Digest - ${today}</h2>\n  <p style=\"color:#888\">${matches.length} roles matching your skills (remote-friendly source).</p>\n  <ul style=\"padding-left:18px\">${items || '<li>No new matches today. Try widening your keywords.</li>'}</ul>\n  <hr style=\"border:none;border-top:1px solid #eee\">\n  <p style=\"color:#bbb;font-size:12px\">Source: RemoteOK. Edit the keyword list in the Code node to tune matches.</p>\n</div>`;\nreturn [{ json: { subject: `${matches.length} job matches - ${today}`, html } }];"
+      },
+      "id": "e8e49cf4-119a-4dba-88c8-b47b58d98551",
+      "name": "Filter & Format Jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "charanreddychanda@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "9e0a5872-4769-4ee5-9724-696b73eccce2",
+      "name": "Send Job Digest",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Schedule 9 AM": { "main": [[{ "node": "RemoteOK Jobs", "type": "main", "index": 0 }]] },
+    "RemoteOK Jobs": { "main": [[{ "node": "Filter & Format Jobs", "type": "main", "index": 0 }]] },
+    "Filter & Format Jobs": { "main": [[{ "node": "Send Job Digest", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Kolkata" },
+  "pinData": {},
+  "meta": {}
+}

@@ -1,0 +1,102 @@
+{
+  "name": "05-weekly-github-trending",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "c52a227f-5f93-40ee-bfa3-f03cd34fe6b8",
+      "name": "Weekly Monday 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/search/repositories?q=created:>{{ $today.minus({ days: 7 }).toFormat('yyyy-MM-dd') }}+language:python&sort=stars&order=desc&per_page=5",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "User-Agent", "value": "n8n-trending-digest" },
+            { "name": "Accept", "value": "application/vnd.github+json" }
+          ]
+        }
+      },
+      "id": "184c7034-a253-4894-8a5b-9fd3dbd86580",
+      "name": "Trending Python",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 200]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/search/repositories?q=created:>{{ $today.minus({ days: 7 }).toFormat('yyyy-MM-dd') }}+language:javascript&sort=stars&order=desc&per_page=5",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "User-Agent", "value": "n8n-trending-digest" },
+            { "name": "Accept", "value": "application/vnd.github+json" }
+          ]
+        }
+      },
+      "id": "1e39f970-c12e-4da8-a6fe-633552a79ff6",
+      "name": "Trending JavaScript",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 400]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const py = ($('Trending Python').first().json.items || []).slice(0, 5);\nconst js = ($('Trending JavaScript').first().json.items || []).slice(0, 5);\nconst row = r => `<li style=\"margin:8px 0\"><a href=\"${r.html_url}\"><b>${r.full_name}</b></a> &#11088; ${(r.stargazers_count||0).toLocaleString()}<br><span style=\"color:#777;font-size:13px\">${(r.description || '').slice(0, 140)}</span></li>`;\nconst html = `<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:auto;color:#222\">\n  <h2 style=\"color:#24292f\">Weekly GitHub Trending</h2>\n  <h3 style=\"color:#24292f\">Python</h3><ul style=\"padding-left:18px\">${py.map(row).join('') || '<li>-</li>'}</ul>\n  <h3 style=\"color:#24292f\">JavaScript</h3><ul style=\"padding-left:18px\">${js.map(row).join('') || '<li>-</li>'}</ul>\n  <p style=\"color:#bbb;font-size:12px\">Repos created in the last 7 days, ranked by stars.</p>\n</div>`;\nreturn [{ json: { subject: 'Weekly GitHub Trending', html } }];"
+      },
+      "id": "b60a3e27-08eb-4838-81de-5cdb9ebe0240",
+      "name": "Build GitHub Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "charanreddychanda@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "a9086e5d-ac9f-42b9-90d0-88c2c696c7b8",
+      "name": "Send GitHub Digest",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Weekly Monday 9 AM": {
+      "main": [
+        [
+          { "node": "Trending Python", "type": "main", "index": 0 },
+          { "node": "Trending JavaScript", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Trending Python": { "main": [[{ "node": "Build GitHub Digest", "type": "main", "index": 0 }]] },
+    "Trending JavaScript": { "main": [[{ "node": "Build GitHub Digest", "type": "main", "index": 0 }]] },
+    "Build GitHub Digest": { "main": [[{ "node": "Send GitHub Digest", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Kolkata" },
+  "pinData": {},
+  "meta": {}
+}

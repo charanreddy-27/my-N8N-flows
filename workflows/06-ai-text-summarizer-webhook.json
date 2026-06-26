@@ -1,0 +1,63 @@
+{
+  "name": "06-ai-text-summarizer-webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "summarize",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "be6c6f6b-b4d8-4ac2-afc1-89e65b841d68",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "webhookId": "60e79071-fc0b-4931-bd8e-d44afe1f362f"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "anthropic-version", "value": "2023-06-01" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: \"claude-haiku-4-5-20251001\", max_tokens: 700, messages: [ { role: \"user\", content: \"Summarize the following text into 5 clear bullet points, then add one action item:\\n\\n\" + ($json.body.text || $json.body.url || \"\") } ] }) }}",
+        "options": {}
+      },
+      "id": "37a78d32-5d5a-4f2c-bb98-829072177df5",
+      "name": "Call Claude (Anthropic)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ summary: $json.content[0].text }) }}",
+        "options": {}
+      },
+      "id": "86072c25-8be1-48ab-b098-fab7a09eb39e",
+      "name": "Respond with Summary",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Call Claude (Anthropic)", "type": "main", "index": 0 }]] },
+    "Call Claude (Anthropic)": { "main": [[{ "node": "Respond with Summary", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Kolkata" },
+  "pinData": {},
+  "meta": {}
+}
