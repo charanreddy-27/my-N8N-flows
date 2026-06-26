@@ -54,6 +54,7 @@ export const metadata: Metadata = {
     creator: "@charanreddy",
   },
   robots: { index: true, follow: true },
+  manifest: "/site.webmanifest",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg" }],

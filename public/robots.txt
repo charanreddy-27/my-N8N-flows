@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flowpack.charanreddy.dev/sitemap.xml
+Host: https://flowpack.charanreddy.dev

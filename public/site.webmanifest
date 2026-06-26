@@ -1,0 +1,10 @@
+{
+  "name": "FlowPack — Six n8n workflows that run my day",
+  "short_name": "FlowPack",
+  "description": "Six self-hosted n8n automations, shown with live node graphs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
