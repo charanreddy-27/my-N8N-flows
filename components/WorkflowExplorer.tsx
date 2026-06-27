@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import NodeGraph from "@/components/NodeGraph";
 import CopyButton from "@/components/CopyButton";
 import { Icons, WorkflowIcon, needIcon } from "@/components/icons";
@@ -75,7 +76,7 @@ function Modal({ wf, onClose }: { wf: WorkflowMeta; onClose: () => void }) {
     URL.revokeObjectURL(url);
   }
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[80] flex items-end justify-center bg-ink-950/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
       onClick={onClose}
@@ -84,7 +85,7 @@ function Modal({ wf, onClose }: { wf: WorkflowMeta; onClose: () => void }) {
       aria-labelledby="wf-modal-title"
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-ink-900 shadow-card sm:rounded-2xl"
+        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-ink-900 shadow-card sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -226,7 +227,8 @@ function Modal({ wf, onClose }: { wf: WorkflowMeta; onClose: () => void }) {
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
